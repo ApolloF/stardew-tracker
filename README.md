@@ -6,31 +6,18 @@ A cozy, personal web app to track your Community Center bundles and crop plantin
 
 ```
 stardew-tracker/
-├── docker-compose.yml          ← orchestrates both containers
+├── compose.yaml                ← orchestrates both containers
 ├── backend/
 │   ├── Dockerfile
 │   ├── package.json
 │   └── server.js               ← Express API (saves progress.json)
 │       data/
 │       └── progress.json       ← auto-created, persists your progress
-└── frontend/
-    ├── Dockerfile
-    ├── nginx.conf              ← serves React + proxies /api
-    ├── vite.config.js
-    ├── index.html
-    └── src/
-        ├── main.jsx
-        ├── App.jsx             ← root component + tab routing
-        ├── App.css             ← all styles
-        ├── api.js              ← fetch helpers
-        ├── data/
-        │   ├── bundles.js      ← all Community Center rooms & items
-        │   └── crops.js        ← Spring crop data & helpers
-        └── components/
-            ├── Header.jsx      ← farm name, season/day controls
-            ├── HintPanel.jsx   ← smart contextual hints
-            ├── BundleTracker.jsx
-            └── CropPlanner.jsx
+├── apps/
+│   ├── backend/                ← current API
+│   └── frontend/               ← current React app
+└── packages/
+    └── game-data/              ← shared game data (crops, bundles, ...)
 ```
 
 ---
@@ -127,11 +114,11 @@ node server.js
 
 **Terminal 2 — Frontend:**
 ```bash
-cd frontend
+cd apps/frontend
 npm install
 npm run dev
 # Runs on http://localhost:5173
-# /api calls are proxied to :3001 via vite.config.js
+# /api calls are proxied to :3001 via apps/frontend/vite.config.ts
 ```
 
 ---
@@ -150,10 +137,10 @@ Progress is stored in `backend/data/progress.json`.
 
 | What | Where |
 |------|-------|
-| Add/edit crops | `frontend/src/data/crops.js` |
-| Add/edit bundles | `frontend/src/data/bundles.js` |
-| Change hints logic | `frontend/src/components/HintPanel.jsx` |
-| Change colours / fonts | `frontend/src/App.css` (CSS variables at the top) |
+| Add/edit crops | `packages/game-data/src/crops.ts` |
+| Add/edit bundles | `packages/game-data/src/bundles.ts` |
+| Change hints logic | `apps/frontend/src/pages/JournalPage.tsx` |
+| Change colours / fonts | `apps/frontend/src/styles.css` |
 | Change the port | `docker-compose.yml` → `ports` |
 
 ---
